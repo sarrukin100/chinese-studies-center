@@ -1,1 +1,407 @@
-import {el,safe,link,detail} from './database.js';import {rich} from './richtext.js';import {people,works,source} from './academic.js';export function card(k,d,db,full=false){const c=el('article','','card'+(k==='team'?' person':''));const imgs=d.images|| (d.image?[{src:d.image,caption:d.image_caption}]:[]);for(const raw of imgs){const im=typeof raw==='string'?{src:raw}:raw;if(!safe(im.src))continue;const f=el('figure'),i=el('img','','media-image');i.src=safe(im.src);i.alt=im.alt||d.title||'';i.loading='lazy';f.append(i);if(im.caption)f.append(el('figcaption',im.caption));c.append(f)}c.append(el('small',[d.category,d.date].filter(Boolean).join(' · ')));const h=el('h3');h.append(!full&&d.id?link(d.title,detail(k,d.id)):el('span',d.title));c.append(h);if(d.name_en)c.append(el('p',d.name_en));const persons=k==='knowledge'?d.authors:k==='research'?d.researchers:null;if(persons?.length){const p=el('p',k==='knowledge'?'ผู้เขียน: ':'คณะผู้วิจัย: ');p.append(people(persons,db.team));c.append(p)}if(k==='knowledge'){const s=source(d,db);if(s)c.append(s)}if(k!=='team'||full)c.append(rich(d.description,d.footnotes));else if(d.expertise)c.append(el('p',Array.isArray(d.expertise)?d.expertise.join(', '):d.expertise));if(full&&k==='knowledge'&&d.body){const r=rich(d.body,d.footnotes);const headings=[...r.querySelectorAll('h2,h3,h4')];if(headings.length){const toc=el('div','','toc');toc.append(el('strong','สารบัญ'));const ul=el('ul');headings.forEach((h,i)=>{h.id='section-'+(i+1);const li=el('li');li.append(link(h.textContent,'#'+h.id));ul.append(li)});toc.append(ul);c.append(toc)}c.append(r);if(d.references?.length){c.append(el('h3','เอกสารอ้างอิง'));const ul=el('ul');d.references.forEach(x=>ul.append(el('li',x)));c.append(ul)}}if(full&&k==='team'){if(d.email)c.append(el('p',d.email));c.append(works(d,db))}if(k==='team'&&!full&&d.id)c.append(link('ดูประวัติและผลงาน →',detail(k,d.id)));if(d.url&&safe(d.url))c.append(link(k==='publications'?'อ่านฉบับเต็ม (PDF)':'เปิดเอกสาร / เว็บไซต์',d.url));if(d.map&&safe(d.map)&&new URL(safe(d.map)).hostname==='www.google.com'&&new URL(safe(d.map)).pathname.startsWith('/maps/embed')){const f=el('iframe');f.src=safe(d.map);f.title='แผนที่';f.loading='lazy';c.append(f)}return c}export function list(app,k,data,db){const id=new URLSearchParams(location.search).get('id');if(id){app.append(link('← กลับไปยังรายการทั้งหมด',k+'.html'));const d=data.find(x=>String(x.id)===id);app.append(d?card(k,d,db,true):el('p','ไม่พบรายการ'));return}const g=el('div','','grid');g.style.setProperty('--columns',['news','publications'].includes(k)?3:1);const q=el('input'),s=el('select');q.placeholder='ค้นหาข้อมูล…';q.setAttribute('aria-label','ค้นหา');s.setAttribute('aria-label','หมวดหมู่');for(const cat of ['',...new Set(data.map(x=>x.category).filter(Boolean))]){const o=el('option',cat||'ทุกหมวด');o.value=cat;s.append(o)}if(!['about','contact'].includes(k)){const f=el('div','','filters');f.append(q,s);app.append(f)}app.append(g);function update(){g.replaceChildren();const items=data.filter(d=>{const names=(d.authors||d.researchers||[]).map(a=>db.team.find(t=>t.id===(typeof a==='string'?a:a.person_id))?.title||a.name||a).join(' ');return (!s.value||d.category===s.value)&&(JSON.stringify(d)+' '+names).toLowerCase().includes(q.value.toLowerCase())});items.forEach(d=>g.append(card(k,d,db,['about','contact'].includes(k))));if(!items.length)g.append(el('p','ยังไม่มีข้อมูล'))}q.oninput=s.onchange=update;update()}
+
+import { el, safe, link, detail } from './database.js';
+import { rich } from './richtext.js';
+import { people, works, source } from './academic.js';
+
+
+// ========================================
+// ตั้งค่าการแสดงผล
+// ========================================
+
+// หน้าที่มีช่องค้นหาและตัวกรองหมวดหมู่
+const SEARCH_PAGES = [
+    'research',
+    'knowledge',
+    'news'
+];
+
+// หน้าที่แสดงข้อมูล 3 คอลัมน์
+// หน้าอื่นจะแสดง 1 คอลัมน์
+const THREE_COLUMN_PAGES = [
+    'news',
+    'publications'
+];
+
+// หน้าที่แสดงเนื้อหาฉบับเต็มทันที
+const FULL_CONTENT_PAGES = [
+    'about',
+    'contact'
+];
+
+
+// ========================================
+// ระบบสร้างกล่องเนื้อหา
+// ========================================
+
+export function card(k, d, db, full = false) {
+
+    const c = el(
+        'article',
+        '',
+        'card' + (k === 'team' ? ' person' : '')
+    );
+
+    // รูปภาพและคำบรรยาย
+    const imgs = d.images || (
+        d.image
+            ? [{ src: d.image, caption: d.image_caption }]
+            : []
+    );
+
+    for (const raw of imgs) {
+
+        const im = typeof raw === 'string'
+            ? { src: raw }
+            : raw;
+
+        if (!safe(im.src)) continue;
+
+        const f = el('figure');
+        const i = el('img', '', 'media-image');
+
+        i.src = safe(im.src);
+        i.alt = im.alt || d.title || '';
+        i.loading = 'lazy';
+
+        f.append(i);
+
+        if (im.caption) {
+            f.append(el('figcaption', im.caption));
+        }
+
+        c.append(f);
+    }
+
+
+    // หมวดหมู่และวันที่
+    c.append(
+        el(
+            'small',
+            [d.category, d.date]
+                .filter(Boolean)
+                .join(' · ')
+        )
+    );
+
+
+    // ชื่อเรื่อง
+    const h = el('h3');
+
+    h.append(
+        !full && d.id
+            ? link(d.title, detail(k, d.id))
+            : el('span', d.title)
+    );
+
+    c.append(h);
+
+    if (d.name_en) {
+        c.append(el('p', d.name_en));
+    }
+
+
+    // ผู้เขียนและคณะผู้วิจัย
+    const persons =
+        k === 'knowledge'
+            ? d.authors
+            : k === 'research'
+                ? d.researchers
+                : null;
+
+    if (persons?.length) {
+
+        const p = el(
+            'p',
+            k === 'knowledge'
+                ? 'ผู้เขียน: '
+                : 'คณะผู้วิจัย: '
+        );
+
+        p.append(people(persons, db.team));
+        c.append(p);
+    }
+
+
+    // วารสารต้นทางของบทความ
+    if (k === 'knowledge') {
+
+        const s = source(d, db);
+
+        if (s) c.append(s);
+    }
+
+
+    // คำอธิบายและประวัติ
+    if (k !== 'team' || full) {
+
+        c.append(rich(d.description, d.footnotes));
+
+    } else if (d.expertise) {
+
+        c.append(
+            el(
+                'p',
+                Array.isArray(d.expertise)
+                    ? d.expertise.join(', ')
+                    : d.expertise
+            )
+        );
+    }
+
+
+    // ====================================
+    // บทความออนไลน์ฉบับเต็ม
+    // ====================================
+
+    if (full && k === 'knowledge' && d.body) {
+
+        const r = rich(d.body, d.footnotes);
+
+        const headings = [
+            ...r.querySelectorAll('h2,h3,h4')
+        ];
+
+
+        // สารบัญอัตโนมัติ
+        if (headings.length) {
+
+            const toc = el('div', '', 'toc');
+            toc.append(el('strong', 'สารบัญ'));
+
+            const ul = el('ul');
+
+            headings.forEach((h, i) => {
+
+                h.id = 'section-' + (i + 1);
+
+                const li = el('li');
+
+                li.append(
+                    link(h.textContent, '#' + h.id)
+                );
+
+                ul.append(li);
+            });
+
+            toc.append(ul);
+            c.append(toc);
+        }
+
+        c.append(r);
+
+
+        // เอกสารอ้างอิง
+        if (d.references?.length) {
+
+            c.append(el('h3', 'เอกสารอ้างอิง'));
+
+            const ul = el('ul');
+
+            d.references.forEach(x => {
+                ul.append(el('li', x));
+            });
+
+            c.append(ul);
+        }
+    }
+
+
+    // ====================================
+    // หน้าประวัติบุคลากร
+    // ====================================
+
+    if (full && k === 'team') {
+
+        if (d.email) {
+            c.append(el('p', d.email));
+        }
+
+        c.append(works(d, db));
+    }
+
+    if (k === 'team' && !full && d.id) {
+
+        c.append(
+            link(
+                'ดูประวัติและผลงาน →',
+                detail(k, d.id)
+            )
+        );
+    }
+
+
+    // เอกสารและเว็บไซต์ภายนอก
+    if (d.url && safe(d.url)) {
+
+        c.append(
+            link(
+                k === 'publications'
+                    ? 'อ่านฉบับเต็ม (PDF)'
+                    : 'เปิดเอกสาร / เว็บไซต์',
+                d.url
+            )
+        );
+    }
+
+
+    // แผนที่ Google Maps
+    if (
+        d.map &&
+        safe(d.map) &&
+        new URL(safe(d.map)).hostname === 'www.google.com' &&
+        new URL(safe(d.map)).pathname.startsWith('/maps/embed')
+    ) {
+
+        const f = el('iframe');
+
+        f.src = safe(d.map);
+        f.title = 'แผนที่';
+        f.loading = 'lazy';
+
+        c.append(f);
+    }
+
+    return c;
+}
+
+
+// ========================================
+// ระบบแสดงรายการข้อมูล
+// ========================================
+
+export function list(app, k, data, db) {
+
+    const id = new URLSearchParams(
+        location.search
+    ).get('id');
+
+
+    // เปิดหน้ารายละเอียดเฉพาะรายการ
+    if (id) {
+
+        app.append(
+            link(
+                '← กลับไปยังรายการทั้งหมด',
+                k + '.html'
+            )
+        );
+
+        const d = data.find(
+            x => String(x.id) === id
+        );
+
+        app.append(
+            d
+                ? card(k, d, db, true)
+                : el('p', 'ไม่พบรายการ')
+        );
+
+        return;
+    }
+
+
+    // กำหนดจำนวนคอลัมน์
+    const g = el('div', '', 'grid');
+
+    g.style.setProperty(
+        '--columns',
+        THREE_COLUMN_PAGES.includes(k) ? 3 : 1
+    );
+
+
+    // สร้างช่องค้นหาและตัวกรอง
+    const q = el('input');
+    const s = el('select');
+
+    q.placeholder = 'ค้นหาข้อมูล…';
+    q.setAttribute('aria-label', 'ค้นหา');
+    s.setAttribute('aria-label', 'หมวดหมู่');
+
+
+    // สร้างรายการหมวดหมู่
+    for (
+        const cat of [
+            '',
+            ...new Set(
+                data.map(x => x.category).filter(Boolean)
+            )
+        ]
+    ) {
+
+        const o = el('option', cat || 'ทุกหมวด');
+
+        o.value = cat;
+        s.append(o);
+    }
+
+
+    // แสดงช่องค้นหาเฉพาะหน้าที่กำหนด
+    if (SEARCH_PAGES.includes(k)) {
+
+        const f = el('div', '', 'filters');
+
+        f.append(q, s);
+        app.append(f);
+    }
+
+    app.append(g);
+
+
+    // ====================================
+    // ประมวลผลการค้นหาและแสดงข้อมูล
+    // ====================================
+
+    function update() {
+
+        g.replaceChildren();
+
+        const items = data.filter(d => {
+
+            const names = (
+                d.authors || d.researchers || []
+            ).map(a =>
+
+                db.team.find(t =>
+                    t.id === (
+                        typeof a === 'string'
+                            ? a
+                            : a.person_id
+                    )
+                )?.title || a.name || a
+
+            ).join(' ');
+
+            return (
+                (!s.value || d.category === s.value) &&
+                (JSON.stringify(d) + ' ' + names)
+                    .toLowerCase()
+                    .includes(q.value.toLowerCase())
+            );
+        });
+
+
+        // แสดงรายการ
+        items.forEach(d => {
+
+            g.append(
+                card(
+                    k,
+                    d,
+                    db,
+                    FULL_CONTENT_PAGES.includes(k)
+                )
+            );
+        });
+
+
+        // กรณียังไม่มีข้อมูล
+        if (!items.length) {
+
+            g.append(el('p', 'ยังไม่มีข้อมูล'));
+        }
+    }
+
+    q.oninput = s.onchange = update;
+
+    update();
+}
