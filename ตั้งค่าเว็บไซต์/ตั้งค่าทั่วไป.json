@@ -1,0 +1,73 @@
+{
+  "name": "ศูนย์จีนศึกษา",
+  "name_en": "Chinese Studies Center",
+  "organization": "สถาบันเอเชียศึกษา จุฬาลงกรณ์มหาวิทยาลัย",
+  "footer": "Chinese Studies Center | ศูนย์จีนศึกษา",
+  "latest": 3,
+  "forms": {
+    "questions": "",
+    "submit": ""
+  },
+  "navigation": [
+    {
+      "page": "index",
+      "label": "หน้าแรก",
+      "enabled": true
+    },
+    {
+      "page": "about",
+      "label": "เกี่ยวกับศูนย์",
+      "enabled": true
+    },
+    {
+      "page": "team",
+      "label": "บุคลากร",
+      "enabled": true
+    },
+    {
+      "page": "research",
+      "label": "งานวิจัย",
+      "enabled": true
+    },
+    {
+      "page": "publications",
+      "label": "ผลงานเผยแพร่",
+      "enabled": true
+    },
+    {
+      "page": "knowledge",
+      "label": "คลังความรู้",
+      "enabled": true
+    },
+    {
+      "page": "datasets",
+      "label": "คลังข้อมูล",
+      "enabled": true
+    },
+    {
+      "page": "news",
+      "label": "ข่าวสารและกิจกรรม",
+      "enabled": true
+    },
+    {
+      "page": "downloads",
+      "label": "ดาวน์โหลด",
+      "enabled": true
+    },
+    {
+      "page": "questions",
+      "label": "ถาม–ตอบจีนศึกษา",
+      "enabled": true
+    },
+    {
+      "page": "submit",
+      "label": "ส่งบทความ",
+      "enabled": true
+    },
+    {
+      "page": "contact",
+      "label": "ติดต่อเรา",
+      "enabled": true
+    }
+  ]
+}
