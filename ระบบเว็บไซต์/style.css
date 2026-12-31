@@ -521,3 +521,11 @@ blockquote {
 .pagination-info:empty {
     display: none;
 }
+/* ==========================================
+   ไม่ย่อหน้าคำอธิบายผลงานเผยแพร่
+   ========================================== */
+
+.publication-section .rich > p {
+    text-indent: 0;
+    text-align: left;
+}
