@@ -373,14 +373,20 @@ export function card(k, d, db, full = false) {
 // 4. ระบบแสดงผลงานเผยแพร่แยกหมวดหมู่
 // ========================================
 
+// ========================================
+// 4. ระบบผลงานเผยแพร่แยกหมวดและแบ่งหน้า
+// ========================================
+
+// จำนวนสิ่งพิมพ์ต่อหน้า
+const PUBLICATION_PAGE_SIZE = 8;
+
 function publicationList(app, data, db) {
 
-    // ใช้หมวดหมู่หลักที่กำหนดไว้
     const categories = [
         ...PUBLICATION_CATEGORIES
     ];
 
-    // เพิ่มหมวดหมู่ใหม่จากฐานข้อมูลโดยอัตโนมัติ
+    // เพิ่มหมวดหมู่ใหม่โดยอัตโนมัติ
     for (const d of data) {
 
         const category = getPublicationCategory(d);
@@ -390,27 +396,19 @@ function publicationList(app, data, db) {
         }
     }
 
-
-    // สร้างพื้นที่แสดงผลของแต่ละหมวดหมู่
+    // สร้างแต่ละหมวดหมู่
     for (const category of categories) {
 
         const section = el(
-            'section',
-            '',
-            'publication-section'
+            'section', '', 'publication-section'
         );
 
-        // หัวข้อหมวดหมู่
-        section.append(
-            el(
-                'h2',
-                category,
-                'publication-heading'
-            )
+        const heading = el(
+            'h2', category, 'publication-heading'
         );
 
+        section.append(heading);
 
-        // สร้างพื้นที่แสดงรายการ
         const g = el('div', '', 'grid');
 
         g.style.setProperty(
@@ -418,9 +416,7 @@ function publicationList(app, data, db) {
             PUBLICATION_COLUMNS
         );
 
-
-        // คัดเลือกสิ่งพิมพ์ในหมวดหมู่เดียวกัน
-        // และเรียงจากใหม่ไปเก่า
+        // คัดเลือกและเรียงสิ่งพิมพ์ใหม่ไปเก่า
         const items = data
             .filter(
                 d => getPublicationCategory(d) === category
@@ -437,29 +433,196 @@ function publicationList(app, data, db) {
                     Number(a.issue || 0)
             );
 
+        // จำนวนหน้าทั้งหมด
+        const totalPages = Math.max(
+            1,
+            Math.ceil(
+                items.length / PUBLICATION_PAGE_SIZE
+            )
+        );
 
-        // แสดงสิ่งพิมพ์
-        for (const d of items) {
+        // แต่ละหมวดมีหน้าปัจจุบันเป็นของตัวเอง
+        let currentPage = 1;
 
-            g.append(
-                card('publications', d, db)
-            );
-        }
+        // พื้นที่แสดงจำนวนรายการ
+        const info = el(
+            'div', '', 'pagination-info'
+        );
 
+        // พื้นที่ปุ่มเปลี่ยนหน้า
+        const pagination = el(
+            'div', '', 'pagination'
+        );
 
-        // กรณียังไม่มีสิ่งพิมพ์ในหมวดหมู่
-        if (!items.length) {
-
-            g.append(
-                el('p', 'ยังไม่มีข้อมูล')
-            );
-        }
-
-        section.append(g);
+        section.append(g, info, pagination);
         app.append(section);
+
+
+        // ====================================
+        // ฟังก์ชันเปลี่ยนหน้า
+        // ====================================
+
+        function changePage(page) {
+
+            if (page < 1 || page > totalPages) {
+                return;
+            }
+
+            currentPage = page;
+
+            update();
+
+            heading.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+
+        // ====================================
+        // ฟังก์ชันสร้างปุ่ม
+        // ====================================
+
+        function pageButton(
+            label,
+            targetPage,
+            disabled = false,
+            active = false
+        ) {
+
+            const button = el('button', label);
+
+            button.type = 'button';
+            button.disabled = disabled;
+
+            if (active) {
+
+                button.classList.add('active');
+
+                button.setAttribute(
+                    'aria-current', 'page'
+                );
+            }
+
+            button.onclick = () => {
+                changePage(targetPage);
+            };
+
+            pagination.append(button);
+        }
+
+
+        // ====================================
+        // แสดงสิ่งพิมพ์ในหน้าปัจจุบัน
+        // ====================================
+
+        function update() {
+
+            g.replaceChildren();
+            pagination.replaceChildren();
+            info.textContent = '';
+
+            if (!items.length) {
+
+                g.append(
+                    el('p', 'ยังไม่มีข้อมูล')
+                );
+
+                return;
+            }
+
+            const start =
+                (currentPage - 1) *
+                PUBLICATION_PAGE_SIZE;
+
+            const end = Math.min(
+                start + PUBLICATION_PAGE_SIZE,
+                items.length
+            );
+
+            // แสดงเฉพาะรายการในหน้าปัจจุบัน
+            for (const d of items.slice(start, end)) {
+
+                g.append(
+                    card('publications', d, db)
+                );
+            }
+
+            // แสดงจำนวนรายการ
+            info.textContent =
+                'แสดงรายการที่ ' +
+                (start + 1) +
+                '–' +
+                end +
+                ' จากทั้งหมด ' +
+                items.length +
+                ' รายการ';
+
+            // ไม่แสดงปุ่มถ้ามีเพียงหน้าเดียว
+            if (totalPages <= 1) {
+                return;
+            }
+
+            // ปุ่มหน้าแรก
+            pageButton(
+                '«',
+                1,
+                currentPage === 1
+            );
+
+            // ปุ่มหน้าก่อนหน้า
+            pageButton(
+                '‹',
+                currentPage - 1,
+                currentPage === 1
+            );
+
+            // แสดงเลขหน้าไม่เกิน 5 ปุ่ม
+            const firstPage = Math.max(
+                1,
+                Math.min(
+                    currentPage - 2,
+                    totalPages - 4
+                )
+            );
+
+            const lastPage = Math.min(
+                totalPages,
+                firstPage + 4
+            );
+
+            for (
+                let p = firstPage;
+                p <= lastPage;
+                p++
+            ) {
+
+                pageButton(
+                    String(p),
+                    p,
+                    false,
+                    p === currentPage
+                );
+            }
+
+            // ปุ่มหน้าถัดไป
+            pageButton(
+                '›',
+                currentPage + 1,
+                currentPage === totalPages
+            );
+
+            // ปุ่มหน้าสุดท้าย
+            pageButton(
+                '»',
+                totalPages,
+                currentPage === totalPages
+            );
+        }
+
+        update();
     }
 }
-
 
 // ========================================
 // 5. ระบบแสดงรายการข้อมูลทั่วไป
