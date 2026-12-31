@@ -14,3 +14,43 @@
 }
 
 .rich>p{text-indent:var(--paragraph-indent);text-align:justify;text-align-last:left;margin:0 0 var(--paragraph-spacing);white-space:pre-line}.rich h2,.rich h3{color:var(--red)}.rich aside,.source,.toc{background:#f5f0e7;padding:14px;margin:16px 0}.footnotes{border-top:1px solid #ccc;font-size:.9em}.media-image{max-width:100%;max-height:500px;object-fit:contain}figure{margin:12px 0}figcaption{font-size:.85em;color:#665b55}iframe{width:100%;height:var(--map-height);border:0}.rich table{border-collapse:collapse;width:100%}.rich td,.rich th{border:1px solid #ccc;padding:6px}.table-wrap{overflow:auto}blockquote{border-left:3px solid var(--gold);padding-left:12px}
+/* ==================================
+   ตั้งค่าโลโก้หัวเว็บไซต์
+   ================================== */
+
+:root {
+    /* ขนาดโลโก้ */
+    --logo-width: 115px;
+    --logo-height: 115px;
+
+    /* ระยะห่างระหว่างโลโก้กับชื่อศูนย์ */
+    --logo-gap: 20px;
+}
+
+/* จัดตำแหน่งโลโก้และชื่อเว็บไซต์ */
+.site-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--logo-gap);
+}
+
+/* รูปโลโก้ */
+.site-logo {
+    width: var(--logo-width);
+    height: var(--logo-height);
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* ข้อความชื่อเว็บไซต์ */
+.site-brand-text {
+    min-width: 0;
+}
+
+/* ขนาดโลโก้บนโทรศัพท์มือถือ */
+@media (max-width: 700px) {
+    .site-logo {
+        width: 70px;
+        height: 70px;
+    }
+}
