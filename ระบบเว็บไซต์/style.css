@@ -446,3 +446,78 @@ blockquote {
     height: 320px;
     object-fit: contain;
 }
+/* ==========================================
+   21. ระบบแบ่งหน้าผลงานเผยแพร่
+   ========================================== */
+
+:root {
+
+    /* ขนาดตัวอักษรปุ่มเปลี่ยนหน้า */
+    --pagination-font-size: 16px;
+
+    /* ระยะห่างระหว่างปุ่ม */
+    --pagination-gap: 6px;
+
+    /* ความกว้างขั้นต่ำของปุ่ม */
+    --pagination-button-width: 40px;
+}
+
+/* ข้อความแสดงจำนวนรายการ */
+
+.pagination-info {
+    text-align: center;
+    font-size: .9em;
+    color: #665b55;
+    margin-top: 20px;
+}
+
+/* พื้นที่ปุ่มเปลี่ยนหน้า */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--pagination-gap);
+    margin: 12px 0 24px;
+}
+
+/* ปุ่มเปลี่ยนหน้า */
+
+.pagination button {
+    min-width: var(--pagination-button-width);
+    padding: 6px 12px;
+    background: white;
+    color: var(--red);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    font-size: var(--pagination-font-size);
+}
+
+/* ปุ่มเมื่อเลื่อนเมาส์ไปชี้ */
+
+.pagination button:hover:not(:disabled) {
+    background: var(--paper);
+}
+
+/* ปุ่มหน้าปัจจุบัน */
+
+.pagination button.active {
+    background: var(--red);
+    color: white;
+    border-color: var(--red);
+    font-weight: bold;
+}
+
+/* ปุ่มที่ไม่สามารถกดได้ */
+
+.pagination button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+/* ซ่อนพื้นที่ว่างเมื่อไม่มีปุ่ม */
+
+.pagination:empty,
+.pagination-info:empty {
+    display: none;
+}
