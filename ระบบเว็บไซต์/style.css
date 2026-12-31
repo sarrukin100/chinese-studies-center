@@ -1,1 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap');@import url('../ตั้งค่าเว็บไซต์/รูปแบบเว็บไซต์.css');@import url('css/layout.css');@import url('css/content.css');
+@charset "UTF-8";
+
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap');
+@import url('../ตั้งค่าเว็บไซต์/รูปแบบเว็บไซต์.css');
+@import url('css/layout.css');
+@import url('css/content.css');
+
+/* ค่าสำรอง ป้องกันเว็บไซต์สีขาว */
+:root {
+    --red: #781e2b;
+    --dark: #39151b;
+    --gold: #c9a66b;
+    --paper: #f8f5ef;
+    --ink: #292525;
+    --page-width: 1160px;
+    --font-main: Sarabun, sans-serif;
+    --font-size: 17px;
+    --line-height: 1.8;
+    --paragraph-indent: 2em;
+    --paragraph-spacing: .75em;
+    --person-image-width: 150px;
+    --person-image-height: 200px;
+    --map-height: 450px;
+}
