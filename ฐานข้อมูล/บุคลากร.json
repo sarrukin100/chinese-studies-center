@@ -2,18 +2,18 @@
   {
     "id": "PER001",
     "title": "ผศ.ดร.อาร์ม ตั้งนิรันดร",
-    "name_en": "Arm Tungnirun",
+    "name_en": "Asst.Prof.Arm Tungnirun, Ph.D.",
     "category": "ผู้อำนวยการ",
-    "description": "ตำแหน่งและความเชี่ยวชาญ",
+    "description": "**ตำแหน่ง :** ผู้อำนวยการ\n**ความเชี่ยวชาญ :**\n**ประวัติการศึกษา :**",
     "image": "",
     "email": ""
   },
     {
     "id": "PER002",
     "title": "ดร.กุลนรี นุกิจรังสรรค์",
-    "name_en": "Kulnaree Nukitrangsan",
-    "category": "นักวิจัยชำนาญการ",
-    "description": "ตำแหน่งและความเชี่ยวชาญ",
+    "name_en": "Kulnaree Nukitrangsan, Ph.D.",
+    "category": "นักวิจัย",
+    "description": "**ตำแหน่ง :** นักวิจัยชำนาญการ\n**ความเชี่ยวชาญ :**\n**ประวัติการศึกษา :**",
     "image": "",
     "email": ""
   },
@@ -22,7 +22,7 @@
     "title": "ณัฐเสกข์ นาคสิทธิ์",
     "name_en": "Natthasake Naksit",
     "category": "ผู้ช่วยนักวิจัย",
-    "description": "ตำแหน่งและความเชี่ยวชาญ",
+    "description": "**ตำแหน่ง :** ผู้ช่วยนักวิจัย\n**ความเชี่ยวชาญ :**\n**ประวัติการศึกษา :**",
     "image": "",
     "email": ""
   },    
@@ -31,7 +31,7 @@
     "title": "เกศริน แสนสุข",
     "name_en": "Ketsarin Sansuk",
     "category": "เจ้าหน้าที่สำนักงาน",
-    "description": "ตำแหน่งและความเชี่ยวชาญ",
+    "description": "**ตำแหน่ง :** เจ้าหน้าที่สำนักงาน\n**ความเชี่ยวชาญ :**\n**ประวัติการศึกษา :**",
     "image": "",
     "email": ""
   }
