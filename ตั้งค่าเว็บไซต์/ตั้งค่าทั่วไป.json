@@ -42,7 +42,7 @@
     {
       "page": "datasets",
       "label": "คลังข้อมูล",
-      "enabled": true
+      "enabled": false
     },
     {
       "page": "news",
