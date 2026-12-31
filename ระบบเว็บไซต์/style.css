@@ -1,81 +1,420 @@
 @charset "UTF-8";
+
 @import url("https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap");
 
-/* ตั้งค่ารูปแบบเว็บไซต์: สี ฟอนต์ ขนาดตัวอักษร ระยะย่อหน้า และขนาดภาพ */
-/* ตั้งค่ารูปลักษณ์ */
-:root{--red:#781e2b;--dark:#39151b;--gold:#c9a66b;--paper:#f8f5ef;--ink:#292525;--page-width:1160px;--font-main:Sarabun,sans-serif;--font-size:17px;--line-height:1.8;--paragraph-indent:2em;--paragraph-spacing:.75em;--person-image-width:150px;--person-image-height:200px;--map-height:450px}
 
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:var(--font-size)/var(--line-height) var(--font-main)}header,footer{background:var(--dark);color:white;padding:22px max(20px,calc((100% - var(--page-width))/2))}header strong{font-size:28px}nav{background:var(--red);display:flex;flex-wrap:wrap;justify-content:center}nav a{color:white;padding:9px 12px;text-decoration:none}nav a[aria-current]{background:var(--dark);border-bottom:3px solid var(--gold)}.hero{background:var(--red);color:white;padding:24px max(20px,calc((100% - var(--page-width))/2));border-bottom:4px solid var(--gold)}h1,h2,h3,h4{line-height:1.4}h1{margin:0}main{max-width:var(--page-width);margin:24px auto;min-height:50vh;padding:0 18px}a{color:var(--red)}.grid{display:grid;grid-template-columns:repeat(var(--columns,1),minmax(0,1fr));gap:18px}.card{background:white;border-top:4px solid var(--gold);padding:24px;overflow-wrap:anywhere}.card h3{margin:8px 0}.filters{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}input,select,textarea,button{font:inherit;padding:8px;border:1px solid #b9ada2;border-radius:4px}button{cursor:pointer;background:var(--red);color:white}small{color:#665b55}.person{display:flow-root}.person img{float:left;width:var(--person-image-width);height:var(--person-image-height);object-fit:cover;margin:0 24px 12px 0}details{clear:both;border-top:1px solid #ddd;padding:12px 0}summary{cursor:pointer;color:var(--red);font-weight:bold}.notice{padding:14px;background:#f2e8d9}.back{display:inline-block;margin-bottom:15px}@media(max-width:700px){.grid{grid-template-columns:1fr}.person img{float:none}.card{padding:16px}}
+/* ==========================================
+   1. ตั้งค่าฟอนต์เฉพาะ
+   ========================================== */
 
-/* รักษาจำนวนช่องว่างตามต้นฉบับ */
+/* ฟอนต์พินอิน */
+
+@font-face {
+    font-family: "Pinyin";
+    src: url("../ฟอนต์/PinyinSans.ttf")
+         format("truetype");
+    font-display: swap;
+}
+
+
+/* ==========================================
+   2. ตั้งค่ารูปลักษณ์เว็บไซต์
+   ========================================== */
+
+:root {
+
+    /* สีเว็บไซต์ */
+    --red: #781e2b;
+    --dark: #39151b;
+    --gold: #c9a66b;
+    --paper: #f8f5ef;
+    --ink: #292525;
+
+    /* ความกว้างเว็บไซต์ */
+    --page-width: 1160px;
+
+    /* ฟอนต์หลัก */
+    --font-main: Sarabun, sans-serif;
+    --font-size: 17px;
+    --line-height: 1.8;
+
+    /* ฟอนต์พินอิน */
+    --font-pinyin: "Pinyin", sans-serif;
+    --pinyin-size: 1em;
+
+    /* การจัดย่อหน้า */
+    --paragraph-indent: 2em;
+    --paragraph-spacing: .75em;
+
+    /* ขนาดรูปบุคลากร */
+    --person-image-width: 150px;
+    --person-image-height: 200px;
+
+    /* ขนาดแผนที่ */
+    --map-height: 450px;
+
+    /* ขนาดโลโก้ */
+    --logo-width: 100%;
+    --logo-height: auto;
+    --logo-gap: 15px;
+}
+
+
+/* ==========================================
+   3. รูปแบบพื้นฐานเว็บไซต์
+   ========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: var(--font-size)/var(--line-height) var(--font-main);
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.4;
+}
+
+h1 {
+    margin: 0;
+}
+
+a {
+    color: var(--red);
+}
+
+small {
+    color: #665b55;
+}
+
+
+/* ==========================================
+   4. ส่วนหัวและท้ายเว็บไซต์
+   ========================================== */
+
+header,
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 22px max(
+        20px,
+        calc((100% - var(--page-width))/2)
+    );
+}
+
+header strong {
+    font-size: 28px;
+}
+
+
+/* ==========================================
+   5. โลโก้เว็บไซต์
+   ========================================== */
+
+.site-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--logo-gap);
+}
+
+.site-logo {
+    width: var(--logo-width);
+    height: var(--logo-height);
+    max-width: 100%;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.site-brand-text {
+    min-width: 0;
+}
+
+
+/* ==========================================
+   6. เมนูเว็บไซต์
+   ========================================== */
+
+nav {
+    background: var(--red);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav a {
+    color: white;
+    padding: 9px 12px;
+    text-decoration: none;
+}
+
+nav a[aria-current] {
+    background: var(--dark);
+    border-bottom: 3px solid var(--gold);
+}
+
+
+/* ==========================================
+   7. แถบชื่อหน้าเว็บไซต์
+   ========================================== */
+
+.hero {
+    background: var(--red);
+    color: white;
+    padding: 24px max(
+        20px,
+        calc((100% - var(--page-width))/2)
+    );
+    border-bottom: 4px solid var(--gold);
+}
+
+
+/* ==========================================
+   8. พื้นที่เนื้อหาหลัก
+   ========================================== */
+
+main {
+    max-width: var(--page-width);
+    margin: 24px auto;
+    min-height: 50vh;
+    padding: 0 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(var(--columns, 1), minmax(0, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    border-top: 4px solid var(--gold);
+    padding: 24px;
+    overflow-wrap: anywhere;
+}
+
+.card h3 {
+    margin: 8px 0;
+}
+
+
+/* ==========================================
+   9. ระบบค้นหาและตัวกรอง
+   ========================================== */
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+    padding: 8px;
+    border: 1px solid #b9ada2;
+    border-radius: 4px;
+}
+
+button {
+    cursor: pointer;
+    background: var(--red);
+    color: white;
+}
+
+
+/* ==========================================
+   10. หน้าบุคลากร
+   ========================================== */
+
+.person {
+    display: flow-root;
+}
+
+.person img {
+    float: left;
+    width: var(--person-image-width);
+    height: var(--person-image-height);
+    object-fit: cover;
+    margin: 0 24px 12px 0;
+}
+
+details {
+    clear: both;
+    border-top: 1px solid #ddd;
+    padding: 12px 0;
+}
+
+summary {
+    cursor: pointer;
+    color: var(--red);
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   11. ข้อความแจ้งเตือนและปุ่มย้อนกลับ
+   ========================================== */
+
+.notice {
+    padding: 14px;
+    background: #f2e8d9;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+
+/* ==========================================
+   12. รูปแบบเนื้อหาบทความ
+   ========================================== */
+
+/* รักษาช่องว่างตามต้นฉบับ */
+
 .rich p,
 .rich li {
     white-space: pre-wrap;
 }
 
-.rich>p{text-indent:var(--paragraph-indent);text-align:justify;text-align-last:left;margin:0 0 var(--paragraph-spacing);white-space:pre-line}.rich h2,.rich h3{color:var(--red)}.rich aside,.source,.toc{background:#f5f0e7;padding:14px;margin:16px 0}.footnotes{border-top:1px solid #ccc;font-size:.9em}.media-image{max-width:100%;max-height:500px;object-fit:contain}figure{margin:12px 0}figcaption{font-size:.85em;color:#665b55}iframe{width:100%;height:var(--map-height);border:0}.rich table{border-collapse:collapse;width:100%}.rich td,.rich th{border:1px solid #ccc;padding:6px}.table-wrap{overflow:auto}blockquote{border-left:3px solid var(--gold);padding-left:12px}
-/* ==================================
-   ตั้งค่าโลโก้หัวเว็บไซต์
-   ================================== */
+/* การจัดย่อหน้า */
 
-:root {
-    /* ขนาดโลโก้ */
-    --logo-width: 115px;
-    --logo-height: 115px;
-
-    /* ระยะห่างระหว่างโลโก้กับชื่อศูนย์ */
-    --logo-gap: 20px;
+.rich > p {
+    text-indent: var(--paragraph-indent);
+    text-align: justify;
+    text-align-last: left;
+    margin: 0 0 var(--paragraph-spacing);
+    white-space: pre-wrap;
 }
 
-/* จัดตำแหน่งโลโก้และชื่อเว็บไซต์ */
-.site-brand {
-    display: flex;
-    align-items: center;
-    gap: var(--logo-gap);
+/* หัวข้อบทความ */
+
+.rich h2,
+.rich h3 {
+    color: var(--red);
 }
 
-/* รูปโลโก้ */
-.site-logo {
-    width: var(--logo-width);
-    height: var(--logo-height);
-    object-fit: contain;
-    flex-shrink: 0;
-}
-
-/* ข้อความชื่อเว็บไซต์ */
-.site-brand-text {
-    min-width: 0;
-}
-
-/* ขนาดโลโก้บนโทรศัพท์มือถือ */
-@media (max-width: 700px) {
-    .site-logo {
-        width: 70px;
-        height: 70px;
-    }
-}
-/* ปรับโลโก้แนวนอนให้เต็มความกว้าง */
-.site-brand {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 15px;
-}
-
-.site-logo {
-    width: 100%;
-    height: auto;
-    max-width: 100%;
-    object-fit: contain;
-}
-/* ฟอนต์สำหรับพินอินโดยเฉพาะ */
-@font-face {
-    font-family: "Pinyin";
-    src: url("ฟอนต์/PinyinSans.ttf")
-         format("ttf");
-    font-display: swap;
-}
+/* ฟอนต์พินอินโดยเฉพาะ */
 
 .rich .pinyin {
-    font-family: "Pinyin", serif;
-    font-size: 1em;
+    font-family: var(--font-pinyin);
+    font-size: var(--pinyin-size);
+}
+
+
+/* ==========================================
+   13. หมายเหตุ แหล่งที่มา และสารบัญ
+   ========================================== */
+
+.rich aside,
+.source,
+.toc {
+    background: #f5f0e7;
+    padding: 14px;
+    margin: 16px 0;
+}
+
+
+/* ==========================================
+   14. เชิงอรรถ
+   ========================================== */
+
+.footnotes {
+    border-top: 1px solid #ccc;
+    font-size: .9em;
+}
+
+
+/* ==========================================
+   15. รูปภาพและคำบรรยายภาพ
+   ========================================== */
+
+.media-image {
+    max-width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+}
+
+figure {
+    margin: 12px 0;
+}
+
+figcaption {
+    font-size: .85em;
+    color: #665b55;
+}
+
+
+/* ==========================================
+   16. แผนที่
+   ========================================== */
+
+iframe {
+    width: 100%;
+    height: var(--map-height);
+    border: 0;
+}
+
+
+/* ==========================================
+   17. ตาราง
+   ========================================== */
+
+.rich table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.rich td,
+.rich th {
+    border: 1px solid #ccc;
+    padding: 6px;
+}
+
+.table-wrap {
+    overflow: auto;
+}
+
+
+/* ==========================================
+   18. ข้อความอ้างอิง
+   ========================================== */
+
+blockquote {
+    border-left: 3px solid var(--gold);
+    padding-left: 12px;
+}
+
+
+/* ==========================================
+   19. การแสดงผลบนโทรศัพท์มือถือ
+   ========================================== */
+
+@media (max-width: 700px) {
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .person img {
+        float: none;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .site-logo {
+        max-width: 100%;
+        height: auto;
+    }
 }
