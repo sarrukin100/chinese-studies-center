@@ -123,12 +123,62 @@ export function card(k, d, db, full = false) {
 
 
     // วารสารต้นทางของบทความ
-    if (k === 'knowledge') {
+// ==========================================
+// แสดงข้อมูลแหล่งตีพิมพ์บทความ
+// ==========================================
 
-        const s = source(d, db);
+if (k === 'knowledge' && d.publication_id) {
 
-        if (s) c.append(s);
+    const pub = db.publications.find(
+        p => p.id === d.publication_id
+    );
+
+    if (pub) {
+
+        const p = el('p');
+
+        if (full) {
+
+            // หน้าอ่านบทความฉบับเต็ม
+            if (pub.url && safe(pub.url)) {
+
+                p.append(
+                    link('อ่านวารสารฉบับเต็ม (PDF)', pub.url)
+                );
+
+                p.append(
+                    document.createTextNode(' ใน ')
+                );
+
+            } else {
+
+                p.append(
+                    document.createTextNode('เผยแพร่ใน ')
+                );
+            }
+
+            p.append(
+                el('strong', pub.title)
+            );
+
+            if (d.pages) {
+
+                p.append(
+                    document.createTextNode(' หน้า ' + d.pages)
+                );
+            }
+
+        } else {
+
+            // หน้ารวมรายการบทความ
+            p.append(
+                el('strong', 'เผยแพร่ใน ' + pub.title)
+            );
+        }
+
+        c.append(p);
     }
+}
 
 
     // คำอธิบายและประวัติ
