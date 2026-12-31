@@ -33,7 +33,7 @@ const PUBLICATION_CATEGORIES = [
 ];
 
 // จำนวนคอลัมน์ของผลงานเผยแพร่
-const PUBLICATION_COLUMNS = 3;
+const PUBLICATION_COLUMNS = 4;
 
 
 // ========================================
