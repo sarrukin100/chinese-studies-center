@@ -67,3 +67,15 @@
     max-width: 100%;
     object-fit: contain;
 }
+/* ฟอนต์สำหรับพินอินโดยเฉพาะ */
+@font-face {
+    font-family: "Pinyin";
+    src: url("ฟอนต์/PinyinSans.ttf")
+         format("ttf");
+    font-display: swap;
+}
+
+.rich .pinyin {
+    font-family: "Pinyin", serif;
+    font-size: 1em;
+}
