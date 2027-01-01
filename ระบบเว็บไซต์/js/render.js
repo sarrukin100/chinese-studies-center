@@ -56,7 +56,7 @@ function getPublicationCategory(d) {
         category === 'หนังสือโดยศูนย์' ||
         category === 'หนังสือโดยศูนย์จีนศึกษา'
     ) {
-        return 'หนังสือโดยศูนย์จีนศึกษา';
+        return 'หนังสือที่จัดจำหน่าย';
     }
 
     return category || 'อื่น ๆ';
