@@ -1,1 +1,93 @@
-[]
+[
+  {
+    "id": "RES-2570-001",
+    "title": "การเคลื่อนย้ายของนักศึกษาจีนสู่ไทยในยุคเปลี่ยนผ่านของภูมิรัฐศาสตร์โลก: พลวัต แรงจูงใจ และนัยต่อความมั่นคงของไทย",
+    "title_en": "Research Project Title",
+    "status": "ongoing",
+    "visibility": "public",
+    "category": "จีนร่วมสมัย",
+    "start_date": "มกราคม 2570",
+    "end_date": "ธันวาคม 2570",
+    "funding": "ชื่อหน่วยงานผู้ให้ทุน",
+    "researchers": [],
+    "description": "รายละเอียดเบื้องต้นของโครงการวิจัย",
+    "objectives": [
+      "วัตถุประสงค์ข้อที่ 1",
+      "วัตถุประสงค์ข้อที่ 2"
+    ],
+    "progress": 40,
+    "timeline": [
+      {
+        "date": "มกราคม 2570",
+        "title": "เริ่มต้นโครงการ",
+        "description": "ประชุมคณะผู้วิจัยและกำหนดกรอบการศึกษา",
+        "status": "completed"
+      },
+      {
+        "date": "กุมภาพันธ์–มีนาคม 2570",
+        "title": "เก็บรวบรวมข้อมูล",
+        "description": "อยู่ระหว่างการรวบรวมข้อมูลและเอกสาร",
+        "status": "ongoing"
+      },
+      {
+        "date": "เมษายน–ตุลาคม 2570",
+        "title": "วิเคราะห์ข้อมูล",
+        "description": "",
+        "status": "pending"
+      },
+      {
+        "date": "ธันวาคม 2570",
+        "title": "จัดทำรายงานฉบับสมบูรณ์",
+        "description": "",
+        "status": "pending"
+      }
+    ],
+    "updated": "15 มีนาคม 2570"
+  },
+  {
+    "id": "RES-2569-001",
+    "title": "ชื่อโครงการวิจัยที่เสร็จสิ้นแล้ว",
+    "title_en": "Completed Research Project",
+    "status": "completed",
+    "visibility": "public",
+    "category": "ประวัติศาสตร์จีน",
+    "start_date": "มกราคม 2569",
+    "end_date": "ธันวาคม 2569",
+    "funding": "ชื่อหน่วยงานผู้ให้ทุน",
+    "researchers": [],
+    "description": "รายละเอียดเบื้องต้นของโครงการ",
+    "objectives": [
+      "วัตถุประสงค์ของโครงการ"
+    ],
+    "results": "รายละเอียดผลการวิจัย",
+    "abstract_th": "บทคัดย่อภาษาไทย",
+    "abstract_en": "English abstract",
+    "downloads": [
+      {
+        "title": "รายงานวิจัยฉบับสมบูรณ์",
+        "file": "docs/รายงานวิจัย.pdf"
+      },
+      {
+        "title": "บทสรุปผู้บริหาร",
+        "file": "docs/บทสรุปผู้บริหาร.pdf"
+      },
+      {
+        "title": "ชุดข้อมูลการวิจัย",
+        "file": "docs/ชุดข้อมูล.xlsx"
+      }
+    ],
+    "updated": "31 ธันวาคม 2569"
+  },
+  {
+    "id": "RES-2570-002",
+    "title": "ชื่อโครงการที่กำลังดำเนินการและไม่เปิดเผยรายละเอียด",
+    "status": "ongoing",
+    "visibility": "restricted"
+  },
+  {
+    "id": "RES-2569-002",
+    "title": "ชื่อโครงการที่เสร็จสิ้นแล้วและไม่เปิดเผยรายละเอียด",
+    "status": "completed",
+    "visibility": "restricted"
+  }
+]
