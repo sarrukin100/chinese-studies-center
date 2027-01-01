@@ -257,3 +257,57 @@ button {
         height: auto;
     }
 }
+/* กรอบใหญ่ของกลุ่มงานวิจัย */
+
+.research-group {
+    background: #fff;
+    border: 1px solid #ddd5c8;
+    border-radius: 6px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+/* หัวข้อกลุ่มงานวิจัย */
+
+.research-group > h2 {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 12px 18px;
+    margin: 0 0 15px;
+}
+
+/* ยกเลิกกรอบของแต่ละโครงการ */
+
+.research-group .research-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 25px 0;
+    margin: 0;
+}
+
+/* เส้นคั่นระหว่างโครงการ */
+
+.research-group .research-card
++ .research-card {
+    border-top: 1px solid #ddd5c8;
+}
+
+/* ไม่แสดงสถานะซ้ำในแต่ละโครงการ */
+
+.research-group .research-status {
+    display: none;
+}
+
+/* รองรับมือถือ */
+
+@media (max-width: 600px) {
+
+    .research-group {
+        padding: 15px;
+    }
+
+}
