@@ -5,12 +5,11 @@
     "title": "การเคลื่อนย้ายของนักศึกษาจีนสู่ไทยในยุคเปลี่ยนผ่านของภูมิรัฐศาสตร์โลก: พลวัต แรงจูงใจ และนัยต่อความมั่นคงของไทย",
     "title_en": "Research Project Title",
     "status": "ongoing",
-    "visibility": "public",
     "category": "จีนร่วมสมัย",
     "start_date": "มกราคม 2570",
     "end_date": "ธันวาคม 2570",
     "funding": "ชื่อหน่วยงานผู้ให้ทุน",
-    "researchers": [PER002],
+    "researchers": ["PER002"],
     "description": "รายละเอียดเบื้องต้นของโครงการวิจัย",
     "objectives": [
       "วัตถุประสงค์ข้อที่ 1",
@@ -51,12 +50,11 @@
     "title": "การสืบสร้างเสียงภาษาจีนและภาษาเกาหลีในศตวรรษที่ 16 จากตำรา Hunmong Jahoe",
     "title_en": "Completed Research Project",
     "status": "completed",
-    "visibility": "public",
     "category": "ภาษาและภาษาศาสตร์จีน",
     "start_date": "มกราคม 2569",
     "end_date": "ธันวาคม 2569",
     "funding": "ชื่อหน่วยงานผู้ให้ทุน",
-    "researchers": [PER003],
+    "researchers": ["PER003"],
     "description": "รายละเอียดเบื้องต้นของโครงการ",
     "objectives": [
       "วัตถุประสงค์ของโครงการ"
