@@ -3,13 +3,13 @@
   {
     "id": "RES-2570-001",
     "title": "การเคลื่อนย้ายของนักศึกษาจีนสู่ไทยในยุคเปลี่ยนผ่านของภูมิรัฐศาสตร์โลก: พลวัต แรงจูงใจ และนัยต่อความมั่นคงของไทย",
-    "title_en": "Research Project Title",
+    "title_en": "Chinese Student Mobility to Thailand amid a Changing Global Geopolitical Landscape: Dynamics, Motivations, and Implications for Thailand’s National Security",
     "status": "ongoing",
     "category": "จีนร่วมสมัย",
     "start_date": "มกราคม 2570",
     "end_date": "ธันวาคม 2570",
     "funding": "ชื่อหน่วยงานผู้ให้ทุน",
-    "researchers": ["PER002"],
+    "researchers": ["PER002", "ดร.เหวินซวน กัว", "PER003"],
     "description": "รายละเอียดเบื้องต้นของโครงการวิจัย",
     "objectives": [
       "วัตถุประสงค์ข้อที่ 1",
@@ -54,7 +54,40 @@
     "start_date": "มกราคม 2569",
     "end_date": "ธันวาคม 2569",
     "funding": "ชื่อหน่วยงานผู้ให้ทุน",
-    "researchers": ["PER003"],
+    "researchers": ["ดร.กรองจันทน์ จันทรพาหา", "PER003"],
+    "description": "รายละเอียดเบื้องต้นของโครงการ",
+    "objectives": [
+      "วัตถุประสงค์ของโครงการ"
+    ],
+    "results": "รายละเอียดผลการวิจัย",
+    "abstract_th": "บทคัดย่อภาษาไทย",
+    "abstract_en": "English abstract",
+    "downloads": [
+      {
+        "title": "รายงานวิจัยฉบับสมบูรณ์",
+        "file": "docs/รายงานวิจัย.pdf"
+      },
+      {
+        "title": "บทสรุปผู้บริหาร",
+        "file": "docs/บทสรุปผู้บริหาร.pdf"
+      },
+      {
+        "title": "ชุดข้อมูลการวิจัย",
+        "file": "docs/ชุดข้อมูล.xlsx"
+      }
+    ],
+    "updated": "31 ธันวาคม 2569"
+  },
+   {
+    "id": "RES-2569-002",
+    "title": "การศึกษาบทบาทและผลกระทบของชุมชนต่างชาติในกรุงเทพมหานคร : กรณีศึกษา ชุมชนเกาหลี ชุมชนญี่ปุ่นและชุมชนจีนแห่งใหม่",
+    "title_en": "Completed Research Project",
+    "status": "completed",
+    "category": "จีนร่วมสมัย",
+    "start_date": "มกราคม 2569",
+    "end_date": "ธันวาคม 2569",
+    "funding": "ชื่อหน่วยงานผู้ให้ทุน",
+    "researchers": ["PER002", "จิตติมา คิ้มสุขศรี", "วรัญญา จิตรผ่อง"],
     "description": "รายละเอียดเบื้องต้นของโครงการ",
     "objectives": [
       "วัตถุประสงค์ของโครงการ"
