@@ -10,7 +10,7 @@
     "start_date": "มกราคม 2570",
     "end_date": "ธันวาคม 2570",
     "funding": "ชื่อหน่วยงานผู้ให้ทุน",
-    "researchers": [],
+    "researchers": [PER002],
     "description": "รายละเอียดเบื้องต้นของโครงการวิจัย",
     "objectives": [
       "วัตถุประสงค์ข้อที่ 1",
@@ -45,17 +45,18 @@
     ],
     "updated": "15 มีนาคม 2570"
   },
+  
   {
     "id": "RES-2569-001",
-    "title": "ชื่อโครงการวิจัยที่เสร็จสิ้นแล้ว",
+    "title": "การสืบสร้างเสียงภาษาจีนและภาษาเกาหลีในศตวรรษที่ 16 จากตำรา Hunmong Jahoe",
     "title_en": "Completed Research Project",
     "status": "completed",
     "visibility": "public",
-    "category": "ประวัติศาสตร์จีน",
+    "category": "ภาษาและภาษาศาสตร์จีน",
     "start_date": "มกราคม 2569",
     "end_date": "ธันวาคม 2569",
     "funding": "ชื่อหน่วยงานผู้ให้ทุน",
-    "researchers": [],
+    "researchers": [PER003],
     "description": "รายละเอียดเบื้องต้นของโครงการ",
     "objectives": [
       "วัตถุประสงค์ของโครงการ"
