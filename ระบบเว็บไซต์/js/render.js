@@ -9,7 +9,6 @@ import { people, works } from './academic.js';
 
 // หน้าที่มีช่องค้นหาและตัวกรองหมวดหมู่
 const SEARCH_PAGES = [
-    'research',
     'knowledge',
     'news'
 ];
@@ -334,6 +333,57 @@ export function card(k, d, db, full = false) {
     }
 
 
+    // รายละเอียดงานวิจัย
+    if (k === 'research') {
+        if (d.title_en) c.append(el('p', d.title_en));
+        const period = [d.start_date, d.end_date].filter(Boolean).join(' – ');
+        if (period) c.append(el('p', 'ระยะเวลาดำเนินการ: ' + period));
+        if (d.funding) c.append(el('p', 'แหล่งทุน: ' + d.funding));
+        if (d.status === 'ongoing' && typeof d.progress === 'number' && Number.isFinite(d.progress)) {
+            const percent = Math.max(0, Math.min(100, d.progress));
+            const p = el('div', '', 'research-progress');
+            const bar = el('progress');
+            bar.max = 100;
+            bar.value = percent;
+            bar.setAttribute('aria-label', 'ความคืบหน้าโครงการ');
+            p.append(el('strong', 'ความคืบหน้า: ' + percent + '%'), bar);
+            c.append(p);
+        }
+        if (full) {
+            if (d.objectives?.length) {
+                const ol = el('ol');
+                d.objectives.forEach(x => ol.append(el('li', x)));
+                c.append(el('h3', 'วัตถุประสงค์'), ol);
+            }
+            if (d.timeline?.length) {
+                const timeline = el('div', '', 'research-timeline');
+                const labels = {completed: 'เสร็จสิ้น', ongoing: 'กำลังดำเนินการ', pending: 'ยังไม่เริ่ม'};
+                for (const t of d.timeline) {
+                    const status = Object.hasOwn(labels, t.status) ? t.status : 'pending';
+                    const item = el('div', '', 'timeline-item ' + status);
+                    item.append(el('small', t.date || ''), el('h4', t.title || ''), el('small', labels[status]));
+                    if (t.description) item.append(rich(t.description));
+                    timeline.append(item);
+                }
+                c.append(el('h3', 'เส้นเวลาการดำเนินงาน'), timeline);
+            }
+            for (const [title, content] of [['รายละเอียดโครงการ', d.body], ['ผลการวิจัย', d.results], ['บทคัดย่อภาษาไทย', d.abstract_th], ['บทคัดย่อภาษาอังกฤษ', d.abstract_en]]) {
+                if (content) c.append(el('h3', title), rich(content, d.footnotes));
+            }
+            const files = (d.downloads || []).filter(x => x.file && safe(x.file));
+            if (files.length) {
+                const ul = el('ul');
+                for (const file of files) {
+                    const li = el('li');
+                    li.append(link(file.title || 'ดาวน์โหลด', file.file));
+                    ul.append(li);
+                }
+                c.append(el('h3', 'เอกสารเผยแพร่และดาวน์โหลด'), ul);
+            }
+        }
+        if (d.updated) c.append(el('small', 'ปรับปรุงข้อมูลล่าสุด: ' + d.updated));
+    }
+
     // เอกสารและเว็บไซต์ภายนอก
     if (d.url && safe(d.url)) {
 
@@ -628,6 +678,22 @@ function publicationList(app, data, db) {
 // 5. ระบบแสดงรายการข้อมูลทั่วไป
 // ========================================
 
+// ระบบแสดงงานวิจัยสองกรอบใหญ่
+function researchList(app, data, db) {
+    for (const [status, title] of [['ongoing', 'งานวิจัยที่กำลังดำเนินการ'], ['completed', 'งานวิจัยที่เสร็จสิ้นแล้ว']]) {
+        const section = el('section', '', 'research-group');
+        section.append(el('h2', title));
+        const items = data.filter(d => d.status === status);
+        if (!items.length) section.append(el('p', 'ยังไม่มีข้อมูลโครงการวิจัย'));
+        for (const d of items) {
+            const item = card('research', d, db);
+            item.classList.add('research-card');
+            section.append(item);
+        }
+        app.append(section);
+    }
+}
+
 export function list(app, k, data, db) {
 
     const id = new URLSearchParams(
@@ -671,6 +737,11 @@ export function list(app, k, data, db) {
         return;
     }
 
+
+    if (k === 'research') {
+        researchList(app, data, db);
+        return;
+    }
 
     // กำหนดจำนวนคอลัมน์
     const g = el('div', '', 'grid');
