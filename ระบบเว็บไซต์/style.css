@@ -311,3 +311,129 @@ button {
     }
 
 }
+/* ==========================================
+   11. ตั้งค่าหน้าข่าวสารและกิจกรรม
+   ========================================== */
+
+:root {
+    --news-columns: 3;
+    --news-image-height: 210px;
+    --news-title-size: 18px;
+    --news-card-padding: 16px;
+    --news-grid-gap: 18px;
+}
+
+/* ตารางข่าว */
+
+.news-grid {
+    grid-template-columns:
+        repeat(var(--news-columns), minmax(0, 1fr));
+    gap: var(--news-grid-gap);
+    align-items: start;
+}
+
+/* กล่องข่าว */
+
+.news-grid .news-card {
+    padding: var(--news-card-padding);
+}
+
+/* รูปภาพข่าว */
+
+.news-card .news-cover {
+    display: block;
+    width: 100%;
+    height: var(--news-image-height);
+    overflow: hidden;
+    background: #eee9e0;
+}
+
+.news-card .news-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .2s ease;
+}
+
+.news-card .news-cover:hover img {
+    transform: scale(1.03);
+}
+
+/* ชื่อข่าว */
+
+.news-card h3 {
+    font-size: var(--news-title-size);
+    line-height: 1.5;
+    margin: 12px 0 0;
+    text-align: left;
+}
+
+.news-card h3 a {
+    color: var(--red);
+    text-decoration: none;
+}
+
+.news-card h3 a:hover {
+    text-decoration: underline;
+}
+
+/* กรณีไม่มีรูปภาพ */
+
+.news-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #8b8075;
+}
+
+/* ระบบแบ่งหน้าข่าว */
+
+.news-pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--pagination-gap);
+    margin: 20px 0;
+}
+
+.news-pagination button {
+    min-width: var(--pagination-button-width);
+    font-size: var(--pagination-font-size);
+    background: white;
+    color: var(--red);
+}
+
+.news-pagination button.active {
+    background: var(--red);
+    color: white;
+}
+
+.news-pagination button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+.news-pagination-info {
+    text-align: center;
+    color: #665b55;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+/* รองรับแท็บเล็ต */
+
+@media (max-width: 900px) {
+    .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* รองรับโทรศัพท์มือถือ */
+
+@media (max-width: 600px) {
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+}
