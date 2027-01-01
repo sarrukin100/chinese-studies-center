@@ -723,6 +723,103 @@ function researchList(app, data, db) {
     }
 }
 
+// ========================================
+// ระบบหน้ารวมข่าวสารและกิจกรรม
+// ========================================
+
+const NEWS_PAGE_SIZE = 6;
+
+function newsCard(d) {
+    const c = el('article', '', 'card news-card');
+    const href = d.id ? detail('news', d.id) : null;
+    const cover = el(href ? 'a' : 'div', '', 'news-cover');
+    if (href) {
+        cover.href = href;
+        cover.setAttribute('aria-label', d.title || 'อ่านข่าว');
+    }
+    const raw = d.images?.[0] || d.image;
+    const im = typeof raw === 'string' ? { src: raw } : raw;
+    if (im?.src && safe(im.src)) {
+        const img = el('img');
+        img.src = safe(im.src);
+        img.alt = im.alt || d.title || '';
+        img.loading = 'lazy';
+        cover.append(img);
+    } else {
+        cover.append(el('span', 'ไม่มีรูปภาพ', 'news-placeholder'));
+    }
+    const h = el('h3');
+    h.append(href ? link(d.title, href) : el('span', d.title));
+    c.append(cover, h);
+    return c;
+}
+
+function newsList(app, data) {
+    const filters = el('div', '', 'filters');
+    const q = el('input');
+    q.placeholder = 'ค้นหาข้อมูล…';
+    q.setAttribute('aria-label', 'ค้นหาข่าว');
+    const s = el('select');
+    s.setAttribute('aria-label', 'หมวดหมู่');
+    for (const cat of ['', ...new Set(data.map(d => d.category).filter(Boolean))]) {
+        const o = el('option', cat || 'ทุกหมวด');
+        o.value = cat;
+        s.append(o);
+    }
+    filters.append(q, s);
+    const g = el('div', '', 'grid news-grid');
+    const info = el('div', '', 'news-pagination-info');
+    const pagination = el('div', '', 'news-pagination');
+    pagination.setAttribute('aria-label', 'เปลี่ยนหน้าข่าว');
+    app.append(filters, g, info, pagination);
+    let currentPage = 1;
+
+    function update() {
+        const items = data.filter(d =>
+            (!s.value || d.category === s.value) &&
+            JSON.stringify(d).toLowerCase().includes(q.value.trim().toLowerCase())
+        ).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+        const total = Math.max(1, Math.ceil(items.length / NEWS_PAGE_SIZE));
+        currentPage = Math.min(currentPage, total);
+        const start = (currentPage - 1) * NEWS_PAGE_SIZE;
+        g.replaceChildren();
+        pagination.replaceChildren();
+        info.textContent = '';
+        if (!items.length) {
+            g.append(el('p', 'ยังไม่มีข้อมูล'));
+            return;
+        }
+        for (const d of items.slice(start, start + NEWS_PAGE_SIZE)) g.append(newsCard(d));
+        info.textContent = `แสดงข่าวที่ ${start + 1}–${Math.min(start + NEWS_PAGE_SIZE, items.length)} จากทั้งหมด ${items.length} ข่าว`;
+        if (total <= 1) return;
+        function button(label, page, disabled = false, active = false) {
+            const b = el('button', label);
+            b.type = 'button';
+            b.disabled = disabled;
+            if (active) {
+                b.classList.add('active');
+                b.setAttribute('aria-current', 'page');
+            }
+            b.onclick = () => {
+                currentPage = page;
+                update();
+                filters.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+            pagination.append(b);
+        }
+        button('«', 1, currentPage === 1);
+        button('‹', currentPage - 1, currentPage === 1);
+        const first = Math.max(1, Math.min(currentPage - 2, total - 4));
+        for (let p = first; p <= Math.min(total, first + 4); p++) {
+            button(String(p), p, false, p === currentPage);
+        }
+        button('›', currentPage + 1, currentPage === total);
+        button('»', total, currentPage === total);
+    }
+    q.oninput = s.onchange = () => { currentPage = 1; update(); };
+    update();
+}
+
 export function list(app, k, data, db) {
 
     const id = new URLSearchParams(
@@ -758,6 +855,11 @@ export function list(app, k, data, db) {
     // หน้าผลงานเผยแพร่
     // ใช้ระบบแบ่งหมวดหมู่โดยเฉพาะ
     // ====================================
+
+    if (k === 'news') {
+        newsList(app, data);
+        return;
+    }
 
     if (k === 'publications') {
 
