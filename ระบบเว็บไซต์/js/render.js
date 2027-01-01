@@ -145,13 +145,15 @@ export function card(k, d, db, full = false) {
             ? d.authors
             : k === 'research'
                 ? d.researchers
-                : null;
+                : k === 'publications' && category === 'หนังสือที่จัดจำหน่าย'
+                    ? (d.authors || d.researchers)
+                    : null;
 
     if (persons?.length) {
 
         const p = el(
             'p',
-            k === 'knowledge'
+            k !== 'research'
                 ? 'ผู้เขียน: '
                 : 'คณะผู้วิจัย: '
         );
@@ -228,7 +230,34 @@ export function card(k, d, db, full = false) {
 
 
     // คำอธิบายและประวัติ
-    if (k !== 'team' || full) {
+    const isBook = k === 'publications' && category === 'หนังสือที่จัดจำหน่าย';
+
+    if (isBook) {
+        if (d.author_name) {
+            c.append(el('p', 'ผู้เขียน: ' + d.author_name));
+        }
+        const source = String(d.description || '');
+        const chars = Array.from(source.replace(/\s+/g, ' ').trim());
+        const summary = typeof d.summary === 'string'
+            ? d.summary
+            : chars.slice(0, 120).join('') + (chars.length > 120 ? '…' : '');
+        if (full && source) c.append(rich(source, d.footnotes));
+        if (!full && summary) c.append(el('p', summary));
+
+        if (typeof d.price === 'number' && Number.isFinite(d.price) && d.price >= 0) {
+            const price = el('p');
+            price.append(el('strong', 'ราคา ' + d.price.toLocaleString('th-TH') + ' บาท'));
+            c.append(price);
+        }
+        if (d.order_url && safe(d.order_url)) {
+            const order = link('สั่งซื้อหนังสือ', d.order_url);
+            order.target = '_blank';
+            order.rel = 'noopener noreferrer';
+            order.style.cssText = 'display:block;text-align:center;background:var(--red);color:white;padding:8px 12px;border-radius:4px;text-decoration:none;margin:12px 0;';
+            c.append(order);
+        }
+        if (!full && d.id) c.append(link('อ่านรายละเอียดเพิ่มเติม →', detail(k, d.id)));
+    } else if (k !== 'team' || full) {
 
         c.append(
             rich(d.description, d.footnotes)
